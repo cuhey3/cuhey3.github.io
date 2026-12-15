@@ -1,0 +1,528 @@
+title_feature_setting:
+  title_svg_text:
+    text: SVG QUEST II
+    x: 250
+    y: 370
+    fill: white
+    font_size: 70
+  new_game_svg_text:
+    text: NEW GAME
+    x: 380
+    y: 480
+    fill: white
+    font_size: 35
+  continue_svg_text:
+    text: CONTINUE
+    x: 385
+    y: 540
+    fill: white
+    font_size: 35
+menu_window_feature_setting:
+  logic_strings_with_label_list:
+  - label: アイテム
+    logic_strings:
+    - label: アイテムウィンドウを開く
+      logic_string_type: SendCommand
+      value: inventoryOpen
+      arg: null
+  - label: そうび
+    logic_strings:
+    - label: 未実装を伝えるメッセージ
+      logic_string_type: Dialog
+      value: '1'
+      arg: null
+  - label: じゅもん
+    logic_strings:
+    - label: じゅもんウィンドウを開く
+      logic_string_type: SendCommand
+      value: spellWindowOpen
+      arg: null
+  - label: ステータス
+    logic_strings:
+    - label: ステータスウィンドウを開く
+      logic_string_type: SendCommand
+      value: statusWindowOpen
+      arg: null
+  - label: タイトルへ
+    logic_strings:
+    - label: タイトルへ戻る前の確認
+      logic_string_type: Dialog
+      value: '0'
+      arg: null
+  - label: とじる
+    logic_strings:
+    - label: メニューウィンドウを閉じる
+      logic_string_type: ChangePhase
+      value: Closing
+      arg: null
+  - label: フラッシュ
+    logic_strings:
+    - label: アニメーション（フラッシュ）
+      logic_string_type: SendCommand
+      value: runAnimation
+      arg: Flash
+  acceptable_logic_strings:
+  - label: 何もしない
+    logic_string_type: NoAction
+    value: ''
+    arg: null
+  - label: アイテムウィンドウを開く
+    logic_string_type: SendCommand
+    value: inventoryOpen
+    arg: null
+  - label: ステータスウィンドウを開く
+    logic_string_type: SendCommand
+    value: statusWindowOpen
+    arg: null
+  - label: じゅもんウィンドウを開く
+    logic_string_type: SendCommand
+    value: spellWindowOpen
+    arg: null
+  - label: アニメーション（フェードイン）
+    logic_string_type: SendCommand
+    value: runAnimation
+    arg: FadeIn
+  - label: アニメーション（フェードアウト）
+    logic_string_type: SendCommand
+    value: runAnimation
+    arg: FadeOut
+  - label: アニメーション（フラッシュ）
+    logic_string_type: SendCommand
+    value: runAnimation
+    arg: Flash
+  - label: タイトルへ戻る前の確認
+    logic_string_type: Dialog
+    value: '0'
+    arg: null
+  - label: 未実装を伝えるメッセージ
+    logic_string_type: Dialog
+    value: '1'
+    arg: null
+  - label: メニューウィンドウを閉じる
+    logic_string_type: ChangePhase
+    value: Closing
+    arg: null
+  dialog_setting_list:
+  - pooled_messages:
+    - タイトルに戻ります。よろしいですか？
+    labels:
+    - はい
+    - いいえ
+    values:
+    - y
+    - n
+    logic_strings_list:
+    - - label: メニューウィンドウを閉じる
+        logic_string_type: ChangePhase
+        value: Closing
+        arg: null
+      - label: タイトルへ戻る前の確認
+        logic_string_type: SendCommand
+        value: changeSceneToTitle
+        arg: null
+    - []
+  - pooled_messages:
+    - この機能はまだ実装されていない…
+    labels: []
+    values: []
+    logic_strings_list: []
+spell_management_feature_setting:
+  spell_settings:
+  - label: ホイミ
+    signature: heal
+    mp_cost: 2
+    can_use_while_moving: true
+    target_select_type: Companion
+    target_count_type: One
+    logic_strings:
+    - label: ステータス値の増減
+      logic_string_type: SendCommand
+      value: updateCompanionStatus
+      arg: null
+    index_amount_list:
+    - - 0
+      - 30
+  - label: ベホイミ
+    signature: mid-heal
+    mp_cost: 5
+    can_use_while_moving: true
+    target_select_type: Companion
+    target_count_type: One
+    logic_strings:
+    - label: ステータス値の増減
+      logic_string_type: SendCommand
+      value: updateCompanionStatus
+      arg: null
+    index_amount_list:
+    - - 0
+      - 80
+  - label: メラ
+    signature: blaze
+    mp_cost: 2
+    can_use_while_moving: false
+    target_select_type: Enemy
+    target_count_type: One
+    logic_strings: []
+    index_amount_list: []
+  - label: ラナルータ
+    signature: tick-tock
+    mp_cost: 5
+    can_use_while_moving: true
+    target_select_type: NoSelect
+    target_count_type: NoCount
+    logic_strings:
+    - label: 昼夜の変更
+      logic_string_type: SendCommand
+      value: fieldToggleNightAndDay
+      arg: null
+    index_amount_list: []
+obstacle_management_feature_setting:
+  x_size: 70
+  y_size: 50
+  colors:
+    lake_color: aqua
+    sea_color: blue
+    structure_color: gray
+    mountain_color: brown
+    nothing_color: white
+  compressed_obstacles:
+  - x: 0
+    x_len: 13
+    y: 0
+    y_len: 15
+    kind: Sea
+  - x: 13
+    x_len: 57
+    y: 0
+    y_len: 8
+    kind: Sea
+  - x: 13
+    x_len: 4
+    y: 8
+    y_len: 2
+    kind: Sea
+  - x: 23
+    x_len: 20
+    y: 8
+    y_len: 1
+    kind: Sea
+  - x: 55
+    x_len: 15
+    y: 8
+    y_len: 1
+    kind: Sea
+  - x: 27
+    x_len: 12
+    y: 9
+    y_len: 1
+    kind: Sea
+  - x: 56
+    x_len: 14
+    y: 9
+    y_len: 1
+    kind: Sea
+  - x: 13
+    x_len: 2
+    y: 10
+    y_len: 2
+    kind: Sea
+  - x: 30
+    x_len: 7
+    y: 10
+    y_len: 1
+    kind: Sea
+  - x: 43
+    x_len: 2
+    y: 10
+    y_len: 4
+    kind: Structure
+  - x: 57
+    x_len: 13
+    y: 10
+    y_len: 1
+    kind: Sea
+  - x: 32
+    x_len: 5
+    y: 11
+    y_len: 1
+    kind: Sea
+  - x: 42
+    x_len: 1
+    y: 11
+    y_len: 3
+    kind: Structure
+  - x: 45
+    x_len: 1
+    y: 11
+    y_len: 3
+    kind: Structure
+  - x: 58
+    x_len: 12
+    y: 11
+    y_len: 1
+    kind: Sea
+  - x: 34
+    x_len: 4
+    y: 12
+    y_len: 1
+    kind: Sea
+  - x: 59
+    x_len: 11
+    y: 12
+    y_len: 38
+    kind: Sea
+  - x: 0
+    x_len: 11
+    y: 15
+    y_len: 26
+    kind: Sea
+  - x: 36
+    x_len: 2
+    y: 15
+    y_len: 5
+    kind: Structure
+  - x: 55
+    x_len: 2
+    y: 15
+    y_len: 4
+    kind: Sea
+  - x: 35
+    x_len: 1
+    y: 16
+    y_len: 4
+    kind: Structure
+  - x: 38
+    x_len: 1
+    y: 16
+    y_len: 4
+    kind: Structure
+  - x: 47
+    x_len: 2
+    y: 16
+    y_len: 3
+    kind: Structure
+  - x: 11
+    x_len: 1
+    y: 17
+    y_len: 21
+    kind: Sea
+  - x: 46
+    x_len: 1
+    y: 17
+    y_len: 2
+    kind: Structure
+  - x: 49
+    x_len: 1
+    y: 17
+    y_len: 2
+    kind: Structure
+  - x: 54
+    x_len: 1
+    y: 17
+    y_len: 1
+    kind: Sea
+  - x: 57
+    x_len: 2
+    y: 17
+    y_len: 6
+    kind: Sea
+  - x: 12
+    x_len: 1
+    y: 18
+    y_len: 15
+    kind: Sea
+  - x: 13
+    x_len: 1
+    y: 19
+    y_len: 9
+    kind: Sea
+  - x: 56
+    x_len: 1
+    y: 19
+    y_len: 1
+    kind: Sea
+  - x: 14
+    x_len: 4
+    y: 20
+    y_len: 3
+    kind: Sea
+  - x: 18
+    x_len: 2
+    y: 21
+    y_len: 2
+    kind: Sea
+  - x: 20
+    x_len: 4
+    y: 21
+    y_len: 1
+    kind: Sea
+  - x: 44
+    x_len: 1
+    y: 22
+    y_len: 3
+    kind: Structure
+  - x: 14
+    x_len: 3
+    y: 23
+    y_len: 1
+    kind: Sea
+  - x: 45
+    x_len: 2
+    y: 23
+    y_len: 2
+    kind: Structure
+  - x: 58
+    x_len: 1
+    y: 23
+    y_len: 5
+    kind: Sea
+  - x: 14
+    x_len: 1
+    y: 24
+    y_len: 1
+    kind: Sea
+  - x: 31
+    x_len: 2
+    y: 28
+    y_len: 4
+    kind: Lake
+  - x: 33
+    x_len: 1
+    y: 28
+    y_len: 1
+    kind: Lake
+  - x: 17
+    x_len: 2
+    y: 29
+    y_len: 4
+    kind: Structure
+  - x: 25
+    x_len: 6
+    y: 29
+    y_len: 3
+    kind: Lake
+  - x: 16
+    x_len: 1
+    y: 30
+    y_len: 3
+    kind: Structure
+  - x: 19
+    x_len: 1
+    y: 30
+    y_len: 3
+    kind: Structure
+  - x: 24
+    x_len: 1
+    y: 31
+    y_len: 1
+    kind: Lake
+  - x: 38
+    x_len: 2
+    y: 31
+    y_len: 5
+    kind: Structure
+  - x: 24
+    x_len: 9
+    y: 33
+    y_len: 3
+    kind: Lake
+  - x: 37
+    x_len: 1
+    y: 33
+    y_len: 3
+    kind: Structure
+  - x: 40
+    x_len: 1
+    y: 33
+    y_len: 3
+    kind: Structure
+  - x: 23
+    x_len: 1
+    y: 34
+    y_len: 2
+    kind: Lake
+  - x: 22
+    x_len: 1
+    y: 35
+    y_len: 1
+    kind: Lake
+  - x: 58
+    x_len: 1
+    y: 36
+    y_len: 14
+    kind: Sea
+  - x: 57
+    x_len: 1
+    y: 37
+    y_len: 13
+    kind: Sea
+  - x: 29
+    x_len: 2
+    y: 38
+    y_len: 12
+    kind: Sea
+  - x: 56
+    x_len: 1
+    y: 38
+    y_len: 12
+    kind: Sea
+  - x: 26
+    x_len: 3
+    y: 39
+    y_len: 11
+    kind: Sea
+  - x: 31
+    x_len: 1
+    y: 39
+    y_len: 11
+    kind: Sea
+  - x: 54
+    x_len: 2
+    y: 39
+    y_len: 11
+    kind: Sea
+  - x: 22
+    x_len: 4
+    y: 40
+    y_len: 10
+    kind: Sea
+  - x: 32
+    x_len: 2
+    y: 40
+    y_len: 10
+    kind: Sea
+  - x: 53
+    x_len: 1
+    y: 40
+    y_len: 10
+    kind: Sea
+  - x: 0
+    x_len: 10
+    y: 41
+    y_len: 9
+    kind: Sea
+  - x: 19
+    x_len: 3
+    y: 41
+    y_len: 9
+    kind: Sea
+  - x: 34
+    x_len: 4
+    y: 41
+    y_len: 9
+    kind: Sea
+  - x: 43
+    x_len: 10
+    y: 41
+    y_len: 9
+    kind: Sea
+  - x: 10
+    x_len: 9
+    y: 42
+    y_len: 8
+    kind: Sea
+  - x: 38
+    x_len: 5
+    y: 42
+    y_len: 8
+    kind: Sea

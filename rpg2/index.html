@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<script type="module">
+    import init, {ElementManager, RPGLogic} from "./pkg/rpg_features.js?t=202611302100";
+
+    await init();
+
+    const data = await fetch('./settings/setting.yaml');
+    const raw_json = await data.text();
+
+    const rpgLogic = new RPGLogic(BigInt(new Date().getTime()), raw_json);
+    rpgLogic.setup();
+    const elementManager = new ElementManager();
+    rpgLogic.set_external_order(elementManager);
+    const keys = ['a', 'Escape', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
+    window.onkeydown = (event) => {
+        if (keys.indexOf(event.key) === -1) {
+            return;
+        }
+        rpgLogic.input(event.key);
+        setExternalOrder()
+        event.preventDefault();
+    }
+    function setExternalOrder() {
+        if (rpgLogic.set_external_order(elementManager)) {
+            // has animation
+            function animation() {
+                if (!rpgLogic.draw_animation(BigInt(new Date().getTime()))) {
+                    window.requestAnimationFrame(animation);
+                } else {
+                    setExternalOrder();
+                }
+            }
+            window.requestAnimationFrame(animation);
+        }
+    }
+    </script>
+</body>
+</html>
