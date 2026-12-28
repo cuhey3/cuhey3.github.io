@@ -1,0 +1,53 @@
+title_feature_setting:
+  next_scene_signature: BattleScene
+  title_svg_text:
+    text: Bid of Power II
+    x: 235
+    y: 370
+    fill: white
+    font_size: 70
+  new_game_svg_text:
+    text: NEW GAME
+    x: 380
+    y: 480
+    fill: white
+    font_size: 35
+  continue_svg_text:
+    text: CONTINUE
+    x: 385
+    y: 540
+    fill: white
+    font_size: 35
+scene_management_feature_setting:
+  main_window_setting:
+    element_id: main-window
+    width: 1000
+    height: 800
+  default_scene_signature: TitleScene
+  scene_settings:
+    - scene_signature: SceneCommon
+      element_id: scene-common
+      default_input_feature_signature: TitleFeature
+      start_animation_signatures: []
+      end_animation_signatures: []
+    - scene_signature: TitleScene
+      element_id: title-scene
+      default_input_feature_signature: TitleFeature
+      start_animation_signatures:
+        - FadeIn
+      end_animation_signatures:
+        - FadeOut
+    - scene_signature: FieldScene
+      element_id: field-scene
+      default_input_feature_signature: PlayerCharacterFeature
+      start_animation_signatures:
+        - FadeIn
+      end_animation_signatures:
+        - FadeOut
+    - scene_signature: BattleScene
+      element_id: battle-scene
+      default_input_feature_signature: BattleOverviewFeature
+      start_animation_signatures:
+        - FadeIn
+      end_animation_signatures:
+        - FadeOut

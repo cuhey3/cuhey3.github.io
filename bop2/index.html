@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bid of Power II</title>
+</head>
+<body>
+<script type="module">
+    import init, {BoP2, ElementManager} from "./pkg/bop2_features.js?t=202611302100";
+
+    await init();
+
+    const data = await fetch('./settings/setting.yaml');
+    const raw_yaml = await data.text();
+
+    const bop2 = new BoP2(BigInt(new Date().getTime()), raw_yaml);
+    bop2.setup();
+    const elementManager = new ElementManager();
+    bop2.set_external_order(elementManager);
+
+    const keys = ['a', 'Escape', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
+    window.onkeydown = (event) => {
+        if (keys.indexOf(event.key) === -1) {
+            return;
+        }
+        bop2.input(event.key);
+        setExternalOrder()
+        event.preventDefault();
+    }
+    function setExternalOrder() {
+        if (bop2.set_external_order(elementManager)) {
+            // has animation
+            function animation() {
+                if (!bop2.draw_animation(BigInt(new Date().getTime()))) {
+                    window.requestAnimationFrame(animation);
+                } else {
+                    setExternalOrder();
+                }
+            }
+            window.requestAnimationFrame(animation);
+        }
+    }
+    </script>
+</body>
+</html>
