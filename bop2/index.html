@@ -23,7 +23,7 @@
     <rect x="40" y="150" width="110" height="110" fill="gray"></rect>
 </svg>
 <script type="module">
-    import init, {BoP2, ElementManager} from "./pkg/bop2_features.js?t=202612292100";
+    import init, {BoP2, ElementManager} from "./pkg/bop2_features.js?t=202612292200";
 
     await init();
 
@@ -37,9 +37,10 @@
 
     const keys = ['a', 'Escape', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'];
     Array.from(document.querySelector('#button-area').children).forEach((element, i) => {
-        element.ontouchstart = () => {
+        element.ontouchstart = (event) => {
             bop2.input(keys[i]);
             setExternalOrder()
+            event.preventDefault();
         }
     })
     window.onkeydown = (event) => {
